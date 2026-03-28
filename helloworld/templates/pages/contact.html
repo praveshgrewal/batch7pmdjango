@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Contact{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <h1>Contact</h1>
+    <p>Tell us about your project and we will reply within one business day.</p>
+  </section>
+
+  <section class="section grid">
+    <div class="tile">
+      <h3>Office</h3>
+      <p>123 Market Road, Pune</p>
+      <p>Mon - Sat: 10am - 6pm</p>
+    </div>
+    <div class="tile">
+      <h3>Support</h3>
+      <p>support@mohneesh.in</p>
+      <p>+91 98765 43210</p>
+    </div>
+    <div class="tile">
+      <h3>Quick help</h3>
+      <p>Need a simple answer? Send a short message and we will guide you.</p>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Send a message</h2>
+    <form class="form" method="post">
+      {% csrf_token %}
+      <div>
+        <label for="name">Name</label>
+        <input class="input" id="name" name="name" type="text" placeholder="Your name">
+      </div>
+      <div>
+        <label for="email">Email</label>
+        <input class="input" id="email" name="email" type="email" placeholder="you@example.com">
+      </div>
+      <div>
+        <label for="message">Message</label>
+        <textarea class="input" id="message" name="message" rows="4" placeholder="How can we help?"></textarea>
+      </div>
+      <button class="btn" type="submit">Send message</button>
+    </form>
+  </section>
+{% endblock %}

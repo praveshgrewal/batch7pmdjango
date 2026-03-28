@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Registration</title>
+    <style>
+      :root {
+        --bg: #f4f2ee;
+        --card: #ffffff;
+        --ink: #1f1f1f;
+        --muted: #5b5b5b;
+        --accent: #0b6b5f;
+        --border: #e4dfd9;
+        --shadow: 0 18px 40px rgba(31, 31, 31, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Georgia", "Times New Roman", serif;
+        color: var(--ink);
+        background: radial-gradient(
+            circle at top left,
+            rgba(11, 107, 95, 0.12),
+            transparent 45%
+          ),
+          radial-gradient(
+            circle at bottom right,
+            rgba(245, 184, 46, 0.2),
+            transparent 50%
+          ),
+          var(--bg);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 16px;
+      }
+
+      .card {
+        width: min(820px, 100%);
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+        padding: 28px 32px;
+      }
+
+      h1 {
+        margin: 0 0 6px;
+      }
+
+      p {
+        margin: 0 0 18px;
+        color: var(--muted);
+      }
+
+      form {
+        display: grid;
+        gap: 16px;
+      }
+
+      .field {
+        display: grid;
+        gap: 8px;
+      }
+
+      label {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+      }
+
+      .input {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        font-size: 16px;
+        font-family: "Georgia", "Times New Roman", serif;
+        background: #fffdf9;
+      }
+
+      .grid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .button {
+        border: none;
+        border-radius: 999px;
+        padding: 12px 18px;
+        background: var(--accent);
+        color: #fff;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .errors {
+        color: #b42318;
+        font-size: 13px;
+      }
+
+      .link {
+        display: inline-block;
+        margin-top: 14px;
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      @media (max-width: 780px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1>Student Registration</h1>
+      <p>Fill the form and submit to register a student.</p>
+      <form method="POST" novalidate>
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+        <div class="errors">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <div class="field">
+          <label for="{{ form.name.id_for_label }}">{{ form.name.label }}</label>
+          {{ form.name }}
+          {% if form.name.errors %}
+          <div class="errors">{{ form.name.errors }}</div>
+          {% endif %}
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+            {{ form.email }}
+            {% if form.email.errors %}
+            <div class="errors">{{ form.email.errors }}</div>
+            {% endif %}
+          </div>
+          <div class="field">
+            <label for="{{ form.age.id_for_label }}">{{ form.age.label }}</label>
+            {{ form.age }}
+            {% if form.age.errors %}
+            <div class="errors">{{ form.age.errors }}</div>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="{{ form.course.id_for_label }}"
+              >{{ form.course.label }}</label
+            >
+            {{ form.course }}
+            {% if form.course.errors %}
+            <div class="errors">{{ form.course.errors }}</div>
+            {% endif %}
+          </div>
+          <div class="field">
+            <label for="{{ form.phone.id_for_label }}"
+              >{{ form.phone.label }}</label
+            >
+            {{ form.phone }}
+            {% if form.phone.errors %}
+            <div class="errors">{{ form.phone.errors }}</div>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="{{ form.message.id_for_label }}"
+            >{{ form.message.label }}</label
+          >
+          {{ form.message }}
+          {% if form.message.errors %}
+          <div class="errors">{{ form.message.errors }}</div>
+          {% endif %}
+        </div>
+
+        <button class="button" type="submit">Submit Registration</button>
+      </form>
+      <a class="link" href="{% url 'home' %}">Back to list</a>
+    </main>
+  </body>
+</html>

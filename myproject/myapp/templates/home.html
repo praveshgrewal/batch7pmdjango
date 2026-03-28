@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registered Students</title>
+    <style>
+      :root {
+        --bg: #f4f2ee;
+        --card: #ffffff;
+        --ink: #1f1f1f;
+        --muted: #5b5b5b;
+        --accent: #0b6b5f;
+        --accent-2: #f5b82e;
+        --border: #e4dfd9;
+        --shadow: 0 18px 40px rgba(31, 31, 31, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Georgia", "Times New Roman", serif;
+        color: var(--ink);
+        background: radial-gradient(
+            circle at top left,
+            rgba(11, 107, 95, 0.12),
+            transparent 45%
+          ),
+          radial-gradient(
+            circle at bottom right,
+            rgba(245, 184, 46, 0.2),
+            transparent 50%
+          ),
+          var(--bg);
+        min-height: 100vh;
+        padding: 40px 16px;
+      }
+
+      .container {
+        width: min(980px, 100%);
+        margin: 0 auto;
+      }
+
+      .header {
+        background: linear-gradient(150deg, #0b6b5f, #0a3d38);
+        color: #fff7e6;
+        padding: 28px 32px;
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+        margin-bottom: 24px;
+      }
+
+      .header h1 {
+        margin: 0 0 8px;
+        font-size: 32px;
+      }
+
+      .header p {
+        margin: 0;
+        color: rgba(255, 247, 230, 0.85);
+      }
+
+      .actions {
+        margin-top: 16px;
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        border-radius: 999px;
+        padding: 10px 18px;
+        background: var(--accent-2);
+        color: #1f1f1f;
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .button.secondary {
+        background: #ffffff;
+        color: #0b6b5f;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 24px 28px;
+        box-shadow: var(--shadow);
+      }
+
+      .student-grid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      }
+
+      .student {
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 16px 18px;
+        background: #fffdf9;
+      }
+
+      .student h3 {
+        margin: 0 0 8px;
+        font-size: 18px;
+      }
+
+      .student p {
+        margin: 4px 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .empty {
+        text-align: center;
+        color: var(--muted);
+        font-size: 16px;
+        margin-bottom: 18px;
+      }
+
+      .auth-links {
+        margin-top: 18px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .auth-links a {
+        color: var(--accent);
+        font-weight: 600;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <section class="header">
+        <h1>Registered Students</h1>
+        <p>All student registrations are listed below.</p>
+        <div class="actions">
+          <a class="button" href="{% url 'register' %}">Register New Student</a>
+          {% if user.is_authenticated %}
+          <a class="button secondary" href="{% url 'logout' %}">Logout</a>
+          {% else %}
+          <a class="button secondary" href="{% url 'login' %}">Login</a>
+          {% endif %}
+        </div>
+      </section>
+
+      <section class="card">
+        {% if students %}
+        <div class="student-grid">
+          {% for student in students %}
+          <article class="student">
+            <h3>{{ student.name }}</h3>
+            <p>Email: {{ student.email }}</p>
+            <p>Age: {{ student.age }}</p>
+            <p>Course: {{ student.get_course_display }}</p>
+            {% if student.phone %}
+            <p>Phone: {{ student.phone }}</p>
+            {% endif %}
+            {% if student.message %}
+            <p>Goals: {{ student.message }}</p>
+            {% endif %}
+          </article>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty">No students registered yet.</div>
+        <div class="auth-links">
+          Need access? <a href="{% url 'signup' %}">Sign up</a> or
+          <a href="{% url 'login' %}">login</a>.
+        </div>
+        {% endif %}
+      </section>
+    </div>
+  </body>
+</html>
