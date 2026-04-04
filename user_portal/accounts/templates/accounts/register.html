@@ -1,0 +1,45 @@
+{% extends "accounts/base.html" %}
+
+{% block title %}Create Account{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Join the portal with confidence.</h1>
+    <p>Create a secure account to keep your profile, contact details, and dashboard in one calm, organized space.</p>
+    <div class="meta-row" style="margin-top: 18px;">
+      <span>Fast onboarding</span>
+      <span>Secure access</span>
+      <span>Personal dashboard</span>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Register</h2>
+    <div class="card-subtle">We only ask for what we need.</div>
+
+    <form method="post" class="form-grid">
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        {{ form.non_field_errors }}
+      {% endif %}
+
+      {% for field in form %}
+        <div class="field">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}
+            {{ field.errors }}
+          {% endif %}
+          {% if field.help_text %}
+            <span class="helptext">{{ field.help_text }}</span>
+          {% endif %}
+        </div>
+      {% endfor %}
+
+      <button type="submit" class="btn">Create account</button>
+      <a class="btn btn-secondary" href="{% url 'login' %}">I already have an account</a>
+    </form>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "accounts/base.html" %}
+
+{% block title %}Sign In{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Welcome back.</h1>
+    <p>Sign in to pick up where you left off and access your personalized dashboard.</p>
+    <div class="meta-row" style="margin-top: 18px;">
+      <span>Secure sessions</span>
+      <span>Quick access</span>
+      <span>Member tools</span>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Login</h2>
+    <div class="card-subtle">Use the credentials you registered with.</div>
+
+    <form method="post" class="form-grid">
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        {{ form.non_field_errors }}
+      {% endif %}
+
+      {% for field in form %}
+        <div class="field">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}
+            {{ field.errors }}
+          {% endif %}
+        </div>
+      {% endfor %}
+
+      <button type="submit" class="btn">Sign in</button>
+      <a class="btn btn-secondary" href="{% url 'register' %}">Create a new account</a>
+    </form>
+  </div>
+</section>
+{% endblock %}

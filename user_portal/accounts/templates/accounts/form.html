@@ -1,0 +1,42 @@
+{% extends "accounts/base.html" %}
+
+{% block title %}Profile Details{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Complete your profile.</h1>
+    <p>Add the details we need to deliver a personalized experience inside your dashboard.</p>
+    <div class="meta-row" style="margin-top: 18px;">
+      <span>Verified contact info</span>
+      <span>Private and secure</span>
+      <span>Easy updates</span>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Profile Information</h2>
+    <div class="card-subtle">This is visible only to you and the admin team.</div>
+
+    <form method="post" class="form-grid">
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        {{ form.non_field_errors }}
+      {% endif %}
+
+      {% for field in form %}
+        <div class="field">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}
+            {{ field.errors }}
+          {% endif %}
+        </div>
+      {% endfor %}
+
+      <button type="submit" class="btn">Save details</button>
+      <a class="btn btn-secondary" href="{% url 'dashboard' %}">Back to dashboard</a>
+    </form>
+  </div>
+</section>
+{% endblock %}

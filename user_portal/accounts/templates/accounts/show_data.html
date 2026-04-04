@@ -1,0 +1,41 @@
+{% extends "accounts/base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Hello, {{ request.user.username|default:"Member" }}.</h1>
+    <p>Your account is active and ready. Here is a quick snapshot of your saved profile information.</p>
+    <div class="meta-row" style="margin-top: 18px;">
+      <span>Signed in as {{ request.user.email|default:"your email" }}</span>
+      <span>Member access enabled</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Profile Snapshot</h2>
+    <div class="card-subtle">Keep your contact details up to date for a smooth experience.</div>
+
+    {% if data %}
+      <div class="stats">
+        <div class="stat">
+          <span>Phone</span>
+          <strong>{{ data.phone }}</strong>
+        </div>
+        <div class="stat">
+          <span>Address</span>
+          <strong>{{ data.address }}</strong>
+        </div>
+      </div>
+    {% else %}
+      <p class="card-subtle">No profile data found yet. Add your phone number and address to complete setup.</p>
+    {% endif %}
+
+    <div style="margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap;">
+      <a class="btn" href="{% url 'logout' %}">Sign out</a>
+      <a class="btn btn-secondary" href="{% url 'login' %}">Switch account</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
